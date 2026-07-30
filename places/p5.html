@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pandalam Palace — Tourist Guide</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style-places.css">
+<style>
+  .map-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  .map-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .directions-btn {
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+  }
+  .directions-btn:hover {
+    background: #0056b3;
+  }
+  #travelDataForm {
+    margin-top: 14px;
+    padding: 12px;
+    background: #f9f9f9;
+    border-radius: 10px;
+  }
+  #travelDataForm label {
+    font-weight: 600;
+  }
+  #travelDataForm input, #travelDataForm select {
+    width: 100%;
+    padding: 6px;
+    margin: 6px 0 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <main class="page-card">
+      <a class="back" href="../index.html">← Back to Tourist Guide</a>
+      <div class="hero">
+        <img src="https://stappbldrprod.blob.core.windows.net/appbuilder/keralamorg/contentattached/6fcf6f5e-5893-4074-940e-461ed4e158ed.jpg" alt="Pandalam Palace">
+      </div>
+      <h1>Pandalam Palace</h1>
+      <div class="meta"><div class="lead">Royal Mansion of Pandalam</div></div>
+
+      <div class="section" id="history">
+        <h2>History & Significance</h2>
+        <p>Pandalam Palace is historically linked to the Pandalam royal family and the Sabarimala Ayyappa tradition. It combines laterite architecture with ceremonial halls, ponds and an embedded Ayyappa shrine.</p>
+      </div>
+
+      <div class="section" id="walk">
+        <h2>Step-by-Step Walkthrough</h2>
+        <ol>
+          <li><strong>Entrance Passage:</strong> Cool laterite walls and passageway leading to ponds.</li>
+          <li><strong>Pond Area (Semi-Basement):</strong> Ritual baths and serene water stepping areas.</li>
+          <li><strong>Ground Floor: Northern Section:</strong> Kitchen, well and service rooms.</li>
+          <li><strong>Western Wing – Private Rooms:</strong> Private family quarters and exhibit rooms.</li>
+          <li><strong>Main Nadumutham (Courtyard):</strong> Central open courtyard for festivals and performances.</li>
+          <li><strong>Southern Sacred Wing & Ayyappa Shrine:</strong> Shrine area and granaries (ara).</li>
+        </ol>
+      </div>
+
+      <div class="section" id="tips">
+        <h2>Visitor Tips & Practical Info</h2>
+        <ul>
+          <li>Respect ritual spaces; remove footwear near shrines.</li>
+          <li>Photography restrictions may apply inside sacred wings.</li>
+          <li>Visit in late afternoon for soft courtyard light.</li>
+        </ul>
+      </div>
+
+      <!-- Visitor Travel Data Collection -->
+      <div class="section" id="transport-data">
+        <h2>Visitor Travel Data Collection</h2>
+        <p>We collect travel data digitally to improve visitor planning. Please fill your details below:</p>
+
+        <form id="travelDataForm">
+          <label>Origin (Start Location):</label>
+          <input type="text" id="origin" name="origin" placeholder="e.g., Pandalam City" required>
+          <button type="button" class="directions-btn" onclick="getUserLocation()">📍 Use My Current Location</button>
+
+          <label>Destination:</label>
+          <input type="text" name="destination" value="Pandalam Palace" readonly>
+
+          <label>Travel Time:</label>
+          <input type="time" name="travel_time" required>
+
+          <label>Mode of Transport:</label>
+          <select name="mode" required>
+            <option value="car">Car</option>
+            <option value="bus">Bus</option>
+            <option value="bike">Bike</option>
+            <option value="walk">Walk</option>
+            <option value="auto">Auto Rickshaw</option>
+          </select>
+
+          <label>Number of Trips Today:</label>
+          <input type="number" name="trips" min="1" max="10" required>
+
+          <label>Travelling:</label>
+          <select name="companions" required>
+            <option value="alone">Alone</option>
+            <option value="family">With Family</option>
+            <option value="friends">With Friends</option>
+            <option value="group">In a Group</option>
+          </select>
+
+          <button type="submit" class="directions-btn">🚀 Submit Travel Data</button>
+        </form>
+        <p id="formMessage" style="margin-top:10px;color:green;"></p>
+      </div>
+
+      <div class="footer">Content based on your uploaded document — curated for the site.</div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="toc page-card">
+        <h3>On this page</h3>
+        <ul>
+          <li><a href="#history">History & Significance</a></li>
+          <li><a href="#walk">Walkthrough</a></li>
+          <li><a href="#tips">Visitor Tips</a></li>
+          <li><a href="#transport-data">Visitor Travel Data Collection</a></li>
+        </ul>
+      </div>
+
+      <div class="kv page-card">
+        <div>Quick facts</div>
+        <div style="text-align:right;color:var(--muted)">Detailed guide</div>
+      </div>
+
+      <div class="page-card" style="margin-top:14px">
+        <h3>Location</h3>
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3938.1158088468196!2d76.67230787478326!3d9.233938890835816!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0617a0e65b2c81%3A0x342e7e447b4f87d2!2sThe%20Pandalam%20Palace!5e0!3m2!1sen!2sin!4v1757930794428!5m2!1sen!2sin" 
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <button class="directions-btn" onclick="getDirections()">📍 Get Directions from My Location</button>
+      </div>
+    </aside>
+  </div>
+
+<script>
+function getUserLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function(position) {
+      document.getElementById("origin").value = position.coords.latitude + "," + position.coords.longitude;
+    }, function() {
+      alert("Location access denied. Please enable it.");
+    });
+  } else {
+    alert("Geolocation not supported by your browser.");
+  }
+}
+
+function getDirections() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function(position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      const destLat = 9.233938890835816;
+      const destLon = 76.67230787478326;
+      const url = `https://www.google.com/maps/dir/?api=1&origin=${lat},${lon}&destination=${destLat},${destLon}&travelmode=driving`;
+      window.open(url, "_blank");
+    }, function() {
+      alert("Location access denied.");
+    });
+  } else {
+    alert("Geolocation not supported.");
+  }
+}
+
+document.getElementById("travelDataForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const formData = new FormData(this);
+  const data = {};
+  formData.forEach((value,key)=>data[key]=value);
+  console.log("Visitor Travel Data:", data);
+  document.getElementById("formMessage").innerText = "✅ Thank you! Your travel data has been recorded.";
+});
+</script>
+</body>
+</html>

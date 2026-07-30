@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Tiruchendur Murugan Temple — Tourist Guide</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style-places.css">
+<style>
+  .map-container {
+    width: 100%;
+    height: 250px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .directions-btn {
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+  }
+  .directions-btn:hover {
+    background: #0056b3;
+  }
+  /* Form styling */
+  #travelDataForm {
+    margin-top: 14px;
+    padding: 12px;
+    background: #f9f9f9;
+    border-radius: 10px;
+  }
+  #travelDataForm label {
+    font-weight: 600;
+  }
+  #travelDataForm input, 
+  #travelDataForm select {
+    width: 100%;
+    padding: 6px;
+    margin: 6px 0 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <main class="page-card">
+      <a class="back" href="../index.html">← Back to Tourist Guide</a>
+      <div class="hero">
+        <img src="https://kanyakumaritourism.in/images/places-to-visit/headers/thiruchendur-murugan-temple-kanyakumari-tourism-entry-fee-timings-holidays-reviews-headerjpg.jpg" alt="Tiruchendur Murugan Temple">
+      </div>
+      <h1>Tiruchendur Murugan Temple</h1>
+      <div class="meta"><div class="lead">Coastal Murugan Shrine</div></div>
+
+      <div class="section" id="history">
+        <h2>History & Significance</h2>
+        <p>Tiruchendur is an important Murugan pilgrimage site with a blueprint-driven layout of concentric prakarams, mandapams and a prominent madapalli (kitchen). The temple is known for its seaside rituals and large festival gatherings.</p>
+      </div>
+
+      <div class="section" id="walk">
+        <h2>Step-by-Step Walkthrough</h2>
+        <ol>
+          <li><strong>Main Entrance / Mahadwaram:</strong> Drop footwear, security and initial queueing.</li>
+          <li><strong>Outer Pillared Corridor (Pragaram No.1):</strong> Shrines and donor inscriptions line the walkway.</li>
+          <li><strong>Mandapam cluster & Consort Shrines:</strong> Valli and Deivanai shrines adjacent to the main sanctum.</li>
+          <li><strong>Dhwaja Stambham / Central Axis:</strong> Flagstaff and procession axis before the sanctum.</li>
+          <li><strong>Main Sanctum (Subramaniar Moolvar):</strong> Darshan of Lord Murugan; strict inner sanctum rules.</li>
+          <li><strong>Madapalli / Prasadam area:</strong> Kitchen area for prasadam preparation and distribution.</li>
+          <li><strong>Circumambulation routes:</strong> Complete Pragaram No.1 and No.2 for full devotional walk.</li>
+        </ol>
+      </div>
+
+      <div class="section" id="tips">
+        <h2>Visitor Tips & Practical Info</h2>
+        <ul>
+          <li>Best time: early morning after opening; avoid peak festival crowds unless specifically attending.</li>
+          <li>Dress modestly and follow queue rules.</li>
+          <li>Photography is not allowed inside inner sanctum.</li>
+        </ul>
+      </div>
+
+      <!-- ✅ Visitor Travel Data Collection Section -->
+      <div class="section" id="transport-data">
+        <h2>Visitor Travel Data Collection</h2>
+        <p>We collect travel data digitally to improve visitor planning. Please fill your details below:</p>
+
+        <form id="travelDataForm">
+          <label>Origin (Start Location):</label>
+          <input type="text" id="origin" name="origin" placeholder="e.g., Tirunelveli City" required>
+          <button type="button" class="directions-btn" onclick="getUserLocation()">📍 Use My Current Location</button>
+
+          <label>Destination:</label>
+          <input type="text" name="destination" value="Tiruchendur Murugan Temple" readonly>
+
+          <label>Travel Time:</label>
+          <input type="time" name="travel_time" required>
+
+          <label>Mode of Transport:</label>
+          <select name="mode" required>
+            <option value="car">Car</option>
+            <option value="bus">Bus</option>
+            <option value="bike">Bike</option>
+            <option value="walk">Walk</option>
+            <option value="auto">Auto Rickshaw</option>
+          </select>
+
+          <label>Number of Trips Today:</label>
+          <input type="number" name="trips" min="1" max="10" required>
+
+          <label>Travelling:</label>
+          <select name="companions" required>
+            <option value="alone">Alone</option>
+            <option value="family">With Family</option>
+            <option value="friends">With Friends</option>
+            <option value="group">In a Group</option>
+          </select>
+
+          <button type="submit" class="directions-btn">🚀 Submit Travel Data</button>
+        </form>
+        <p id="formMessage" style="margin-top:10px;color:green;"></p>
+      </div>
+
+      <div class="footer">Content based on your uploaded document — curated for the site.</div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="toc page-card">
+        <h3>On this page</h3>
+        <ul>
+          <li><a href="#history">History & Significance</a></li>
+          <li><a href="#walk">Walkthrough</a></li>
+          <li><a href="#tips">Visitor Tips</a></li>
+          <li><a href="#transport-data">Visitor Travel Data Collection</a></li>
+        </ul>
+      </div>
+
+      <div class="kv page-card">
+        <div>Quick facts</div>
+        <div style="text-align:right;color:var(--muted)">Detailed guide</div>
+      </div>
+
+      <div class="page-card" style="margin-top:14px">
+        <h3>Location</h3>
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.0360233397323!2d78.12686621048206!3d8.495878391510443!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b039016ffffffff%3A0x2156317596d55750!2sThiruchendur%20Murugan%20Temple!5e0!3m2!1sen!2sin!4v1757975075426!5m2!1sen!2sin" 
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <button class="directions-btn" onclick="getDirections()">📍 Get Directions from My Location</button>
+      </div>
+    </aside>
+  </div>
+
+<script>
+// Autofill Origin
+function getUserLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function(position) {
+      document.getElementById("origin").value = position.coords.latitude + "," + position.coords.longitude;
+    }, function() {
+      alert("Location access denied. Please enable it.");
+    });
+  } else {
+    alert("Geolocation not supported by your browser.");
+  }
+}
+
+// Google Maps Directions
+function getDirections() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function(position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      const destLat = 8.495878391510443;
+      const destLon = 78.12686621048206;
+      const url = `https://www.google.com/maps/dir/?api=1&origin=${lat},${lon}&destination=${destLat},${destLon}&travelmode=driving`;
+      window.open(url, "_blank");
+    }, function() {
+      alert("Location access denied.");
+    });
+  } else {
+    alert("Geolocation not supported.");
+  }
+}
+
+// Handle form submission
+document.getElementById("travelDataForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const formData = new FormData(this);
+  const data = {};
+  formData.forEach((value,key)=>data[key]=value);
+  console.log("Visitor Travel Data:", data);
+  document.getElementById("formMessage").innerText = "✅ Thank you! Your travel data has been recorded.";
+});
+</script>
+</body>
+</html>

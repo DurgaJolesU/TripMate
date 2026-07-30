@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Madurai Meenakshi Amman Temple — Tourist Guide</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style-places.css">
+<style>
+  /* Universal map styling */
+  .map-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 ratio */
+    height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  .map-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* Travel Data Form styling */
+  #travelDataForm {
+    margin-top: 14px;
+    padding: 12px;
+    background: #f9f9f9;
+    border-radius: 10px;
+  }
+  #travelDataForm label {
+    font-weight: 600;
+  }
+  #travelDataForm input, #travelDataForm select {
+    width: 100%;
+    padding: 6px;
+    margin: 6px 0 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+  .directions-btn {
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+  }
+  .directions-btn:hover {
+    background: #0056b3;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <main class="page-card">
+    <a class="back" href="../index.html">← Back to Tourist Guide</a>
+    <div class="hero">
+      <img src="https://sanatanajourney.com/wp-content/uploads/2025/03/Madurai-Meenakshi-Amman-Temple-Features.jpg" alt="Madurai Meenakshi Amman Temple">
+    </div>
+    <h1>Madurai Meenakshi Amman Temple</h1>
+    <div class="meta"><div class="lead">Twin Sanctums &amp; Dravidian Grandeur</div></div>
+
+    <div class="section" id="history">
+      <h2>History & Significance</h2>
+      <p>Meenakshi Amman Temple is a vast Dravidian complex featuring twin sanctums for Meenakshi and Sundareswarar, monumental gopurams and richly carved mandapams. The site is central to Madurai's cultural and religious identity.</p>
+    </div>
+
+    <div class="section" id="walk">
+      <h2>Step-by-Step Walkthrough</h2>
+      <ol>
+        <li><strong>Outer Gopuram & Perimeter Prakarams:</strong> Enter through the main gopuram and take the outer circumambulatory corridor.</li>
+        <li><strong>Thousand-Pillar Hall & Mandapams:</strong> Large pillared halls with sculptural programs and performance spaces.</li>
+        <li><strong>Inner Sanctums (Meenakshi & Sundareswarar):</strong> Twin shrines facing each other on the central axis.</li>
+        <li><strong>Festival Grounds & Tanks:</strong> Spaces for chariot festivals and float celebrations.</li>
+        <li><strong>Museum & Shops:</strong> Near the outer precincts for purchases and local specialties.</li>
+      </ol>
+    </div>
+
+    <div class="section" id="tips">
+      <h2>Visitor Tips & Practical Info</h2>
+      <ul>
+        <li>Visit early morning to avoid crowds.</li>
+        <li>Respect the dress code and inner sanctum rules.</li>
+        <li>Allow at least 2–3 hours for a thorough visit.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="transport-data">
+      <h2>Visitor Travel Data Collection</h2>
+      <p>Please provide your travel information to improve visitor planning:</p>
+      <form id="travelDataForm">
+        <label>Origin (Start Location):</label>
+        <input type="text" id="origin" name="origin" placeholder="e.g., Madurai City" required>
+        <button type="button" class="directions-btn" onclick="getUserLocation()">📍 Use My Current Location</button>
+
+        <label>Destination:</label>
+        <input type="text" name="destination" value="Madurai Meenakshi Amman Temple" readonly>
+
+        <label>Travel Time:</label>
+        <input type="time" name="travel_time" required>
+
+        <label>Mode of Transport:</label>
+        <select name="mode" required>
+          <option value="car">Car</option>
+          <option value="bus">Bus</option>
+          <option value="bike">Bike</option>
+          <option value="walk">Walk</option>
+          <option value="auto">Auto Rickshaw</option>
+        </select>
+
+        <label>Number of Trips Today:</label>
+        <input type="number" name="trips" min="1" max="10" required>
+
+        <label>Travelling:</label>
+        <select name="companions" required>
+          <option value="alone">Alone</option>
+          <option value="family">With Family</option>
+          <option value="friends">With Friends</option>
+          <option value="group">In a Group</option>
+        </select>
+
+        <button type="submit" class="directions-btn">🚀 Submit Travel Data</button>
+      </form>
+      <p id="formMessage" style="margin-top:10px;color:green;"></p>
+    </div>
+
+    <div class="footer">Content based on your uploaded document — curated for the site.</div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="toc page-card">
+      <h3>On this page</h3>
+      <ul>
+        <li><a href="#history">History & Significance</a></li>
+        <li><a href="#walk">Walkthrough</a></li>
+        <li><a href="#tips">Visitor Tips</a></li>
+        <li><a href="#transport-data">Visitor Travel Data Collection</a></li>
+      </ul>
+    </div>
+
+    <div class="kv page-card">
+      <div>Quick facts</div>
+      <div style="text-align:right;color:var(--muted)">Detailed guide</div>
+    </div>
+
+    <div class="page-card" style="margin-top:14px">
+      <h3>Location</h3>
+      <div class="map-container">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62890.83270129678!2d78.01775380065956!3d9.877438746645165!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00c58461e46987%3A0xf134621ce5286703!2sMeenakshi%20Amman%20Temple!5e0!3m2!1sen!2sin!4v1757931172965!5m2!1sen!2sin" 
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <button class="directions-btn" onclick="getDirections()">📍 Get Directions from My Location</button>
+    </div>
+  </aside>
+</div>
+
+<script>
+function getUserLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function(position) {
+      document.getElementById("origin").value = position.coords.latitude + "," + position.coords.longitude;
+    }, function() {
+      alert("Location access denied. Please enable it.");
+    });
+  } else {
+    alert("Geolocation not supported by your browser.");
+  }
+}
+
+function getDirections() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function(position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      const destLat = 9.877438746645165;
+      const destLon = 78.01775380065956;
+      const url = `https://www.google.com/maps/dir/?api=1&origin=${lat},${lon}&destination=${destLat},${destLon}&travelmode=driving`;
+      window.open(url, "_blank");
+    }, function() {
+      alert("Location access denied.");
+    });
+  } else {
+    alert("Geolocation not supported.");
+  }
+}
+
+document.getElementById("travelDataForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const formData = new FormData(this);
+  const data = {};
+  formData.forEach((value,key)=>data[key]=value);
+  console.log("Visitor Travel Data:", data);
+  document.getElementById("formMessage").innerText = "✅ Thank you! Your travel data has been recorded.";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Padmanabhaswamy Temple — Tourist Guide</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style-places.css">
+<style>
+  /* Ensure embedded map fits correctly */
+  .map-container {
+    width: 100%;
+    height: 250px;       /* adjust height as needed */
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  /* Style for buttons */
+  .directions-btn {
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+  }
+  .directions-btn:hover {
+    background: #0056b3;
+  }
+  /* Form styling */
+  #travelDataForm {
+    margin-top: 14px;
+    padding: 12px;
+    background: #f9f9f9;
+    border-radius: 10px;
+  }
+  #travelDataForm label {
+    font-weight: 600;
+  }
+  #travelDataForm input, 
+  #travelDataForm select {
+    width: 100%;
+    padding: 6px;
+    margin: 6px 0 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <main class="page-card">
+      <a class="back" href="../index.html">← Back to Tourist Guide</a>
+      <div class="hero">
+        <img src="https://imageio.forbes.com/blogs-images/jimdobson/files/2016/05/Sree_Padmanabhaswamy_Temple.jpg?height=459&width=711&fit=bounds" alt="Padmanabhaswamy Temple">
+      </div>
+      <h1>Padmanabhaswamy Temple</h1>
+      <div class="meta"><div class="lead">Temple in Thiruvananthapuram</div></div>
+
+      <!-- History Section -->
+      <div class="section" id="history">
+        <h2>History & Significance</h2>
+        <p>The Padmanabhaswamy Temple is dedicated to Lord Vishnu reclining on Ananta (the serpent). It is an iconic centre of Keralite devotional life and is historically associated with the Travancore royal family. The temple's architecture, ritual system and temple administration reflect centuries of royal patronage and local traditions.</p>
+      </div>
+
+      <!-- Walkthrough Section -->
+      <div class="section" id="walk">
+        <h2>Step-by-Step Walkthrough</h2>
+        <ol>
+          <li><strong>Entry at the Southern Gopuram (A):</strong> Main entrance where devotees remove footwear, buy offerings and prepare for darshan.</li>
+          <li><strong>Outer Precinct (V → W/U):</strong> Large forecourt used for crowd control, ticket counters, and Annadanam halls.</li>
+          <li><strong>First Inner Gate &amp; Mandapa (H):</strong> Tall pillared hall with Kerala-Dravidian stone pillars used for waiting and cultural performances.</li>
+          <li><strong>First Prakara (I):</strong> Circumambulatory passage with lamps, subsidiary shrines and ritual stops.</li>
+          <li><strong>Approaching the Sanctum (G → D):</strong> Enter the inner foyer and queue for darshan.</li>
+          <li><strong>Sanctum Darshan (F/E):</strong> The garbha-griha houses Lord Padmanabha; devotees view the deity through three separate openings.</li>
+          <li><strong>Circumambulation:</strong> Clockwise pradakshina around the sanctum visiting subsidiary shrines.</li>
+          <li><strong>Exiting the Temple:</strong> Leave via the south or east gates; festival grounds lie to the east.</li>
+        </ol>
+      </div>
+
+      <!-- Visitor Tips -->
+      <div class="section" id="tips">
+        <h2>Visitor Tips & Practical Info</h2>
+        <ul>
+          <li>Dress modestly; traditional attire is preferred.</li>
+          <li>Photography is restricted inside inner sanctum.</li>
+          <li>Best time: early morning for quieter darshan.</li>
+        </ul>
+      </div>
+
+      <!-- ✅ New Transport Data Collection Section -->
+      <div class="section" id="transport-data">
+        <h2>Visitor Travel Data Collection</h2>
+        <p>NATPAC collects information about how visitors travel to Padmanabhaswamy Temple. Currently, data is collected through <strong>manual surveys</strong>. To improve this, we collect digital data from visitors directly below:</p>
+
+        <!-- Travel Data Form -->
+        <form id="travelDataForm">
+          <label>Origin (Start Location):</label>
+          <input type="text" id="origin" name="origin" placeholder="e.g., Trivandrum Central" required>
+          <button type="button" class="directions-btn" onclick="getUserLocation()">📍 Use My Current Location</button>
+
+          <label>Destination:</label>
+          <input type="text" name="destination" value="Padmanabhaswamy Temple" readonly>
+
+          <label>Travel Time:</label>
+          <input type="time" name="travel_time" required>
+
+          <label>Mode of Transport:</label>
+          <select name="mode" required>
+            <option value="car">Car</option>
+            <option value="bus">Bus</option>
+            <option value="bike">Bike</option>
+            <option value="walk">Walk</option>
+            <option value="auto">Auto Rickshaw</option>
+          </select>
+
+          <label>Number of Trips Today:</label>
+          <input type="number" name="trips" min="1" max="10" required>
+
+          <label>Travelling:</label>
+          <select name="companions" required>
+            <option value="alone">Alone</option>
+            <option value="family">With Family</option>
+            <option value="friends">With Friends</option>
+            <option value="group">In a Group</option>
+          </select>
+
+          <button type="submit" class="directions-btn">🚀 Submit Travel Data</button>
+        </form>
+        <p id="formMessage" style="margin-top:10px;color:green;"></p>
+      </div>
+
+      <div class="footer">Content based on your uploaded document — curated for the site.</div>
+    </main>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="toc page-card">
+        <h3>On this page</h3>
+        <ul>
+          <li><a href="#history">History & Significance</a></li>
+          <li><a href="#walk">Walkthrough</a></li>
+          <li><a href="#tips">Visitor Tips</a></li>
+          <li><a href="#transport-data">Visitor Travel Data Collection</a></li>
+        </ul>
+      </div>
+
+      <div class="kv page-card">
+        <div>Quick facts</div>
+        <div style="text-align:right;color:var(--muted)">Detailed guide</div>
+      </div>
+
+      <!-- Map + Directions -->
+      <div class="page-card" style="margin-top:14px">
+        <h3>Location</h3>
+        <div class="map-container">
+          <iframe
+            id="mapFrame"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.1706958148948!2d76.94101567501248!3d8.48277789155839!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05bb09b7e81d35%3A0x1d2fedb7213a1ef7!2sSree%20Padmanabhaswamy%20Temple!5e0!3m2!1sen!2sin!4v1757972802196!5m2!1sen!2sin"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <!-- Directions Button -->
+        <button class="directions-btn" onclick="getDirections()">📍 Get Directions from My Location</button>
+      </div>
+    </aside>
+  </div>
+
+<script>
+// Autofill Origin field with user location
+function getUserLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function(position) {
+      let lat = position.coords.latitude;
+      let lon = position.coords.longitude;
+      document.getElementById("origin").value = lat + "," + lon;
+    }, function() {
+      alert("Location access denied. Please enable it.");
+    });
+  } else {
+    alert("Geolocation not supported by your browser.");
+  }
+}
+
+// Open Google Maps with route from live location
+function getDirections() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function(position) {
+      let lat = position.coords.latitude;
+      let lon = position.coords.longitude;
+
+      // Destination: Padmanabhaswamy Temple coordinates
+      let destLat = 8.48277789155839;
+      let destLon = 76.94101567501248;
+
+      let mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${lat},${lon}&destination=${destLat},${destLon}&travelmode=driving`;
+      window.open(mapsUrl, "_blank");
+    }, function() {
+      alert("Location access denied. Please enable it to get directions.");
+    });
+  } else {
+    alert("Geolocation is not supported by this browser.");
+  }
+}
+
+// Handle Travel Data Form Submission
+document.getElementById("travelDataForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const formData = new FormData(this);
+  const data = {};
+  formData.forEach((value, key) => {
+    data[key] = value;
+  });
+
+  console.log("Visitor Travel Data:", data);
+
+  document.getElementById("formMessage").innerText = "✅ Thank you! Your travel data has been recorded.";
+
+  // Example: Send to server (uncomment and replace URL)
+  /*
+  fetch("https://your-server.com/api/travel-data", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+  */
+});
+</script>
+</body>
+</html>
